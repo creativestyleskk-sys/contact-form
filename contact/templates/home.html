@@ -1,0 +1,47 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    {% if success %}
+        <div class="success">
+            <h1>✓</h1>
+            <h2>Successfully Submitted!</h2>
+            <p>Your information has been saved.</p>
+            <a href="/">Submit Another</a>
+        </div>
+    {% else %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you!</p>
+
+        <input type="text" name="name" placeholder="Your Name" required>
+
+        <input type="email" name="email" placeholder="Your Gmail" required>
+
+        <input type="tel" name="contact" placeholder="Contact Number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <textarea name="address" placeholder="Your Address" required></textarea>
+
+        <button type="submit">Submit Now</button>
+    </form>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
